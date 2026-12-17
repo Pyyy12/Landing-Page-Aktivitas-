@@ -1,0 +1,115 @@
+.header {
+  display: grid;
+  grid-template-areas: "brand navigation language";
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  min-height: 76px;
+  gap: 12px 26px;
+  border-bottom: 1px solid var(--line, #ded5c7);
+}
+
+.header > :global(.brand) {
+  grid-area: brand;
+  justify-self: start;
+}
+
+.nav {
+  grid-area: navigation;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: .89rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  transition: color 160ms ease;
+}
+
+.nav a:hover {
+  color: var(--accent, #9a402d);
+}
+
+.switcher {
+  grid-area: language;
+  justify-self: end;
+  display: inline-grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--line, #ded5c7);
+  border-radius: 999px;
+  background: #eee6d9;
+}
+
+.switcher button {
+  appearance: none;
+  min-width: 38px;
+  min-height: 34px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #62584d;
+  font: inherit;
+  font-size: .74rem;
+  font-weight: 750;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, transform 140ms ease;
+}
+
+.switcher button[aria-pressed="false"]:hover {
+  background: #e4d6c7;
+  color: #392c24;
+}
+
+.switcher button[aria-pressed="true"] {
+  background: var(--accent-dark, #762d1f);
+  color: #fffdf8;
+}
+
+.switcher button:active {
+  transform: scale(.94);
+}
+
+.switcher button:focus-visible {
+  outline: 2px solid var(--accent, #9a402d);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .header {
+    grid-template-areas: "brand language" "navigation navigation";
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 10px;
+    min-height: auto;
+    padding-block: 12px 6px;
+  }
+
+  .nav {
+    gap: 20px;
+    font-size: .84rem;
+  }
+
+  .header > :global(.brand) {
+    gap: 8px;
+    font-size: .87rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav a,
+  .switcher button {
+    transition: none;
+  }
+
+  .switcher button:active {
+    transform: none;
+  }
+}
