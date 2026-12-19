@@ -8,6 +8,7 @@ import { loadPublicActivities } from "../lib/activities";
 import { categoryLabel, localizedDate, tr } from "../lib/language";
 import { photoUrl } from "../lib/model";
 import { englishDemo } from "../lib/sample-en";
+import styles from "./journal.module.css";
 import { getLanguage } from "./language-actions";
 
 export default async function Home() {
@@ -28,14 +29,14 @@ export default async function Home() {
       src: photoUrl(photo),
       title: activity.title,
       caption: photo.caption,
-    }))
+    })),
   );
 
   return (
     <>
       <Header language={language} />
 
-      <main className="shell">
+      <main className={`shell ${styles.home}`}>
         <section
           className={`hero${featuredPhoto ? "" : " hero-text-only"}`}
           aria-labelledby="home-heading"
@@ -55,14 +56,20 @@ export default async function Home() {
               {tr(
                 language,
                 "Saya mencatat keseharian sebagai full-stack developer, mulai dari diskusi tim dan pengerjaan aplikasi internal hingga hal baru yang saya pelajari.",
-                "I write about my day-to-day work as a full-stack developer, from team discussions and internal applications to what I learn along the way."
+                "I write about my day-to-day work as a full-stack developer, from team discussions and internal applications to what I learn along the way.",
               )}
             </p>
 
-            <a href="#aktivitas" className="primary-button hero-button">
-              {tr(language, "Jelajahi aktivitas", "Explore activities")}
-              <ArrowDown size={18} aria-hidden="true" />
-            </a>
+            <div className={styles.actions}>
+              <a href="#aktivitas" className="primary-button hero-button">
+                {tr(language, "Jelajahi arsip", "Explore archive")}
+                <ArrowDown size={16} aria-hidden="true" />
+              </a>
+
+              <a href="#galeri" className="secondary-button">
+                {tr(language, "Lihat galeri", "View gallery")}
+              </a>
+            </div>
           </div>
 
           {featured && featuredPhoto && (
@@ -106,10 +113,6 @@ export default async function Home() {
           )}
         </section>
 
-        {recapPhotos.length > 0 && (
-          <PhotoRecap photos={recapPhotos} language={language} />
-        )}
-
         <section
           id="aktivitas"
           className="activity-section"
@@ -124,7 +127,7 @@ export default async function Home() {
               {tr(
                 language,
                 "Foto dan catatan dari kegiatan kerja, sesi belajar, serta kegiatan komunitas dan himpunan.",
-                "Photos and notes from work, learning sessions, and community activities."
+                "Photos and notes from work, learning sessions, and community activities.",
               )}
             </p>
           </div>
@@ -134,7 +137,7 @@ export default async function Home() {
               {tr(
                 language,
                 "Aktivitas sedang tidak dapat dimuat. Coba muat ulang halaman.",
-                "Activities are unavailable. Try refreshing the page."
+                "Activities are unavailable. Try refreshing the page.",
               )}
             </p>
           ) : (
@@ -146,6 +149,25 @@ export default async function Home() {
           )}
         </section>
 
+        <div id="galeri" className={styles.gallery}>
+          {recapPhotos.length ? (
+            <PhotoRecap photos={recapPhotos} language={language} />
+          ) : (
+            <section className="empty-state" aria-labelledby="gallery-heading">
+              <h2 id="gallery-heading">
+                {tr(language, "Galeri foto", "Photo gallery")}
+              </h2>
+              <p>
+                {tr(
+                  language,
+                  "Belum ada foto yang bisa ditampilkan.",
+                  "No photos are available to display.",
+                )}
+              </p>
+            </section>
+          )}
+        </div>
+
         <section id="tentang" className="about" aria-labelledby="about-heading">
           <h2 id="about-heading">
             {tr(language, "Tentang saya", "About me")}
@@ -156,7 +178,7 @@ export default async function Home() {
               {tr(
                 language,
                 "Saya bekerja sebagai full-stack developer di PT Gemala Kempa Daya. Sehari-hari saya mengembangkan aplikasi internal dengan Laravel dan Python serta bekerja dengan database PostgreSQL dan Oracle.",
-                "I work as a full-stack developer at PT Gemala Kempa Daya. I build internal applications with Laravel and Python and work with PostgreSQL and Oracle."
+                "I work as a full-stack developer at PT Gemala Kempa Daya. I build internal applications with Laravel and Python and work with PostgreSQL and Oracle.",
               )}
             </p>
 

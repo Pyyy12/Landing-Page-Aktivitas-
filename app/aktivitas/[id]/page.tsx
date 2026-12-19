@@ -4,7 +4,11 @@ import { ArrowLeft } from "lucide-react";
 import { Header, Footer } from "../../../components/site-chrome";
 import { PhotoImage } from "../../../components/photo-image";
 import { loadPublicActivities } from "../../../lib/activities";
-import { formatDate, photoUrl } from "../../../lib/model";
+import { categoryLabel, localizedDate, tr } from "../../../lib/language";
+import { photoUrl } from "../../../lib/model";
+import { englishDemo } from "../../../lib/sample-en";
+import { getLanguage } from "../../language-actions";
+import styles from "../../journal.module.css";
 
 export default async function ActivityDetail({
   params,
@@ -12,8 +16,14 @@ export default async function ActivityDetail({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const { activities, demo, failed } = await loadPublicActivities(id);
-  const activity = activities[0];
+
+  const [language, { activities, demo, failed }] = await Promise.all([
+    getLanguage(),
+    loadPublicActivities(id),
+  ]);
+
+  const entry = activities[0];
+  const activity = entry && demo && language === "en" ? englishDemo(entry) : entry;
 
   if (!activity && !failed) notFound();
 
@@ -24,22 +34,22 @@ export default async function ActivityDetail({
 
   return (
     <>
-      <Header />
+      <Header language={language} />
 
-      <main className="shell detail">
+      <main className={`shell detail ${styles.detail}`}>
         <Link href="/#aktivitas" className="back-link">
           <ArrowLeft size={17} aria-hidden="true" />
-          Semua aktivitas
+          {tr(language, "Kembali ke arsip", "Back to archive")}
         </Link>
 
         {activity ? (
           <>
             <header className="detail-heading">
               <div className="card-meta">
-                <span>{activity.category}</span>
+                <span>{categoryLabel(activity.category, language)}</span>
 
                 <time dateTime={activity.activity_date}>
-                  {formatDate(activity.activity_date)}
+                  {localizedDate(activity.activity_date, language)}
                 </time>
               </div>
 
@@ -66,7 +76,9 @@ export default async function ActivityDetail({
 
             {paragraphs.length > 0 && (
               <section className="activity-story" aria-labelledby="story-heading">
-                <h2 id="story-heading">Catatan kegiatan</h2>
+                <h2 id="story-heading">
+                  {tr(language, "Catatan kegiatan", "Activity notes")}
+                </h2>
 
                 {paragraphs.map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
@@ -76,18 +88,26 @@ export default async function ActivityDetail({
 
             {demo && (
               <p className="sample-note">
-                Foto dan catatan ini adalah contoh untuk pratinjau.
+                {tr(
+                  language,
+                  "Foto dan catatan ini adalah contoh untuk pratinjau.",
+                  "These photos and notes are sample content.",
+                )}
               </p>
             )}
           </>
         ) : (
           <p className="empty-state" role="status">
-            Aktivitas sedang tidak dapat dimuat. Coba muat ulang halaman.
+            {tr(
+              language,
+              "Aktivitas sedang tidak dapat dimuat. Coba muat ulang halaman.",
+              "The activity is unavailable. Try refreshing the page.",
+            )}
           </p>
         )}
       </main>
 
-      <Footer />
+      <Footer language={language} />
     </>
   );
 }

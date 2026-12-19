@@ -1,0 +1,322 @@
+.home :global(.hero) {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 5vw, 68px);
+  padding-block: clamp(24px, 4vw, 54px);
+}
+
+.home :global(.hero-text-only) {
+  grid-template-columns: minmax(0, 650px);
+}
+
+.home :global(.hero h1) {
+  font-size: clamp(3rem, 5.55vw, 5.35rem);
+  line-height: .97;
+  text-wrap: balance;
+}
+
+.home :global(.overline) {
+  margin-bottom: 15px;
+}
+
+.home :global(.hero-description) {
+  max-width: 43ch;
+  margin-block: 15px 20px;
+  line-height: 1.58;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.actions a {
+  border-radius: 9px;
+}
+
+.actions :global(.secondary-button) {
+  background: transparent;
+}
+
+.home :global(.hero-link) {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.home :global(.hero-image) {
+  aspect-ratio: 1.78;
+  background: #eae2d5;
+}
+
+.home :global(.feature-caption) {
+  padding: 12px 16px 14px;
+}
+
+.home :global(.feature-caption h2) {
+  max-width: 30ch;
+  font-size: clamp(1.4rem, 2.1vw, 1.95rem);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.home :global(.feature-arrow) {
+  flex: 0 0 auto;
+}
+
+.home :global(.activity-section) {
+  padding-block: 28px clamp(28px, 5vw, 58px);
+}
+
+.home :global(.section-heading h2),
+.home :global(.about h2) {
+  font-size: clamp(2.15rem, 4.3vw, 3.6rem);
+}
+
+.home :global(.archive-toolbar) {
+  margin-block: 15px 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.home :global(.filters button) {
+  min-height: 44px;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.home :global(.activity-grid) {
+  gap: 16px;
+}
+
+.home :global(.activity-card) {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.home :global(.activity-card:focus-within) {
+  border-color: var(--accent);
+}
+
+.home :global(.card-link:focus-visible) {
+  outline-offset: -3px;
+}
+
+.home :global(.card-photo) {
+  aspect-ratio: 1.85;
+}
+
+.home :global(.card-title h3),
+.home :global(.card-link p) {
+  overflow-wrap: anywhere;
+}
+
+.archiveItem {
+  animation: archiveEnter 220ms ease-out both;
+}
+
+@keyframes archiveEnter {
+  from {
+    opacity: .35;
+    transform: translateY(5px);
+  }
+}
+
+.archiveTools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.archiveControls {
+  display: none;
+  gap: 4px;
+}
+
+.archiveControls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--accent-dark);
+}
+
+.archiveControls button:hover {
+  border-color: var(--accent);
+}
+
+.gallery {
+  scroll-margin-top: 18px;
+}
+
+.gallery :global(.photo-recap) {
+  background: #f0e9dd;
+  margin-bottom: 0;
+}
+
+.gallery :global(.recap-open) {
+  min-height: 44px;
+}
+
+.gallery :global(.recap-window:hover .recap-marquee),
+.gallery :global(.recap-window:focus-within .recap-marquee) {
+  animation-play-state: paused;
+}
+
+.home :global(.about) {
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+  margin-block: clamp(26px, 5vw, 54px);
+  padding: clamp(18px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+}
+
+.home :global(.about a) {
+  min-height: 44px;
+}
+
+.detail {
+  max-width: 1000px;
+}
+
+.detail :global(.back-link) {
+  min-height: 44px;
+  padding-inline: 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--white);
+}
+
+.detail :global(.detail-heading) {
+  max-width: 76ch;
+  margin-block: 22px;
+}
+
+.detail :global(.detail-heading h1) {
+  margin-block: 10px 0;
+  font-size: clamp(2.35rem, 6vw, 4.65rem);
+  line-height: .99;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.detail :global(.detail-photos) {
+  gap: 18px;
+}
+
+.detail :global(.detail-photos .media-frame) {
+  border-radius: 12px;
+}
+
+.detail :global(.detail-photos img) {
+  object-fit: contain;
+}
+
+.detail :global(.detail-photos figure:first-child img) {
+  max-height: 65svh;
+}
+
+.detail :global(.activity-story) {
+  max-width: 70ch;
+  margin: 22px auto 0;
+  padding: clamp(16px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  overflow-wrap: anywhere;
+}
+
+.detail :global(.activity-story h2) {
+  margin-bottom: 9px;
+  font: 520 clamp(1.55rem, 3vw, 2.1rem)/1 var(--serif);
+}
+
+.detail :global(.activity-story p) {
+  color: var(--muted);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.detail :global(.activity-story p + p) {
+  margin-top: .9em;
+}
+
+@media (min-width: 620px) {
+  .home :global(.activity-grid:has(> :only-child)) {
+    max-width: 510px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home :global(.activity-grid:has(> :nth-child(2):last-child)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .archiveControls {
+    display: flex;
+  }
+
+  .home .archiveCarousel {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 32px) / 3);
+    overflow-x: auto;
+    padding: 5px 5px 10px;
+    scroll-padding-inline: 5px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .archiveCarousel > article {
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 760px) {
+  .home :global(.hero),
+  .home :global(.about) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home :global(.hero h1) {
+    font-size: clamp(2.65rem, 10.25vw, 4.1rem);
+  }
+
+  .home :global(.hero-description) {
+    margin-block: 12px 15px;
+  }
+
+  .detail {
+    padding-block: 16px 30px;
+  }
+}
+
+@media (max-width: 619px) {
+  .home :global(.activity-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home :global(.feature-caption) {
+    padding: 10px 12px;
+  }
+
+  .actions a {
+    flex: 1 1 auto;
+    gap: 6px;
+    padding-inline: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archiveItem {
+    animation: none;
+  }
+
+  .autoplay {
+    display: none !important;
+  }
+}

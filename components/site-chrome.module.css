@@ -17,7 +17,7 @@
   grid-area: navigation;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 3px;
   font-size: .89rem;
   font-weight: 650;
   white-space: nowrap;
@@ -26,11 +26,22 @@
 .nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  transition: color 160ms ease;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 10px;
+  border-radius: 8px;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.nav svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
 }
 
 .nav a:hover {
+  background: #f1e8dd;
   color: var(--accent, #9a402d);
 }
 
@@ -50,7 +61,7 @@
 .switcher button {
   appearance: none;
   min-width: 38px;
-  min-height: 34px;
+  min-height: 38px;
   padding: 0 8px;
   border: 0;
   border-radius: 999px;
@@ -83,18 +94,31 @@
   outline-offset: 2px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   .header {
     grid-template-areas: "brand language" "navigation navigation";
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 5px 10px;
+    gap: 9px 10px;
     min-height: auto;
-    padding-block: 12px 6px;
+    padding-block: 10px 9px;
   }
 
   .nav {
-    gap: 20px;
-    font-size: .84rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    font-size: clamp(.69rem, 2.8vw, .82rem);
+  }
+
+  .nav a {
+    flex-direction: column;
+    gap: 3px;
+    min-height: 48px;
+    padding: 4px 1px;
   }
 
   .header > :global(.brand) {
