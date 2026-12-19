@@ -12,6 +12,10 @@ export default defineConfig({
     },
     env: {
       ASSETS: bindings.assets(),
+      GOOGLE_CLIENT_ID: bindings.secret(),
+      GOOGLE_CLIENT_SECRET: bindings.secret(),
+      GOOGLE_REFRESH_TOKEN: bindings.secret(),
+      GOOGLE_DRIVE_FOLDER_ID: bindings.secret(),
     },
   }),
 });
