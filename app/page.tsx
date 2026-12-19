@@ -55,8 +55,8 @@ export default async function Home() {
             <p className="hero-description">
               {tr(
                 language,
-                "Saya mencatat keseharian sebagai full-stack developer, mulai dari diskusi tim dan pengerjaan aplikasi internal hingga hal baru yang saya pelajari.",
-                "I write about my day-to-day work as a full-stack developer, from team discussions and internal applications to what I learn along the way.",
+                "Saya mencatat keseharian sebagai FullStack Developer, mulai dari diskusi tim dan pengerjaan aplikasi internal hingga hal baru yang saya pelajari.",
+                "I write about my day-to-day work as a FullStack Developer, from team discussions and internal applications to what I learn along the way.",
               )}
             </p>
 
@@ -177,8 +177,8 @@ export default async function Home() {
             <p>
               {tr(
                 language,
-                "Saya bekerja sebagai full-stack developer di PT Gemala Kempa Daya. Sehari-hari saya mengembangkan aplikasi internal dengan Laravel dan Python serta bekerja dengan database PostgreSQL dan Oracle.",
-                "I work as a full-stack developer at PT Gemala Kempa Daya. I build internal applications with Laravel and Python and work with PostgreSQL and Oracle.",
+                "Saya bekerja sebagai FullStack Developer di PT Gemala Kempa Daya. Sehari-hari saya mengembangkan aplikasi internal dengan Laravel dan Python serta bekerja dengan database PostgreSQL dan Oracle.",
+                "I work as a FullStack Developer at PT Gemala Kempa Daya. I build internal applications with Laravel and Python and work with PostgreSQL and Oracle.",
               )}
             </p>
 

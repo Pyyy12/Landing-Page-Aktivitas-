@@ -273,8 +273,8 @@ edit(home, "const { activities, demo, failed } = await loadPublicActivities();",
 localizeChrome(home);
 edit(home, /Catatan kerja(?=\s*<br)/, '{tr(language, "Catatan kerja", "Work notes")}');
 edit(home, "&amp; keseharian.", '{tr(language, "& keseharian.", "& everyday life.")}');
-edit(home, /Saya mencatat keseharian sebagai full-stack developer,[\s\S]*?(?=\s*<\/p>)/,
-  '{tr(language, "Saya mencatat keseharian sebagai full-stack developer, mulai dari diskusi tim dan pengerjaan aplikasi internal hingga hal baru yang saya pelajari.", "I write about my day-to-day work as a full-stack developer, from team discussions and internal applications to what I learn along the way.")}');
+edit(home, /Saya mencatat keseharian sebagai FullStack Developer,[\s\S]*?(?=\s*<\/p>)/,
+  '{tr(language, "Saya mencatat keseharian sebagai FullStack Developer, mulai dari diskusi tim dan pengerjaan aplikasi internal hingga hal baru yang saya pelajari.", "I write about my day-to-day work as a FullStack Developer, from team discussions and internal applications to what I learn along the way.")}');
 edit(home, "Jelajahi aktivitas", '{tr(language, "Jelajahi aktivitas", "Explore activities")}');
 edit(home, /demo\s*\?\s*"Contoh aktivitas"\s*:\s*featured\.category/,
   'demo ? tr(language, "Contoh aktivitas", "Sample activity") : categoryLabel(featured.category, language)');
@@ -286,8 +286,8 @@ translateText(home, "Tentang saya", "About me");
 translateText(home, "Aktivitas sedang tidak dapat dimuat. Coba muat ulang halaman.", "Activities are unavailable. Try refreshing the page.");
 edit(home, /Foto dan catatan dari kegiatan kerja,[\s\S]*?(?=\s*<\/p>)/,
   '{tr(language, "Foto dan catatan dari kegiatan kerja, sesi belajar, serta kegiatan komunitas dan himpunan.", "Photos and notes from work, learning sessions, and community activities.")}');
-edit(home, /Saya bekerja sebagai full-stack developer di PT[\s\S]*?(?=\s*<\/p>)/,
-  '{tr(language, "Saya bekerja sebagai full-stack developer di PT Gemala Kempa Daya. Saya mengembangkan aplikasi internal dengan Laravel dan Python serta bekerja dengan PostgreSQL dan Oracle.", "I am a full-stack developer at PT Gemala Kempa Daya. I build internal applications with Laravel and Python and work with PostgreSQL and Oracle.")}');
+edit(home, /Saya bekerja sebagai FullStack Developer di PT[\s\S]*?(?=\s*<\/p>)/,
+  '{tr(language, "Saya bekerja sebagai FullStack Developer di PT Gemala Kempa Daya. Saya mengembangkan aplikasi internal dengan Laravel dan Python serta bekerja dengan PostgreSQL dan Oracle.", "I am a FullStack Developer at PT Gemala Kempa Daya. I build internal applications with Laravel and Python and work with PostgreSQL and Oracle.")}');
 edit(home, /Lihat portofolio(?: saya)?(?=\s*<ArrowUpRight)/,
   '{tr(language, "Lihat portofolio saya", "View my portfolio")}');
 
