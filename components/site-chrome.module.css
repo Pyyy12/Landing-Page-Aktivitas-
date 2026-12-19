@@ -148,3 +148,58 @@
     font-size: .87rem;
   }
 }
+
+/* Navigasi publik */
+.nav { gap: 4px; }
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 11px;
+  border-radius: 8px;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.nav a:hover { background: #efe9dd; }
+.nav svg { flex-shrink: 0; }
+
+@media (max-width: 760px) {
+  .header {
+    grid-template-areas:
+      "brand language"
+      "navigation navigation";
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 9px 10px;
+    min-height: auto;
+    padding-block: 12px 6px;
+  }
+
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--white);
+    font-size: clamp(.7rem, 2.7vw, .82rem);
+  }
+
+  .nav a {
+    flex-direction: column;
+    gap: 4px;
+    min-height: 50px;
+    padding: 4px 2px;
+  }
+
+  .nav a:hover { background: var(--paper); }
+  .switcher button { min-height: 38px; }
+  .header > :global(.brand) { gap: 8px; font-size: .87rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav a { transition: none; }
+}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, BookOpen, House, Image, UserRound } from "lucide-react";
 import { setLanguage } from "../app/language-actions";
 import { tr, type Language } from "../lib/language";
 import styles from "./site-chrome.module.css";
@@ -16,7 +16,7 @@ export function Brand({ language = "id" }: ChromeProps) {
       aria-label={tr(
         language,
         "Jurnal Aktivitas, beranda",
-        "Activity Journal, home"
+        "Activity Journal, home",
       )}
     >
       <span className="brand-mark" aria-hidden="true">
@@ -36,11 +36,23 @@ export function Header({ language = "id" }: ChromeProps) {
         className={styles.nav}
         aria-label={tr(language, "Navigasi utama", "Main navigation")}
       >
+        <Link href="/">
+          <House size={17} aria-hidden="true" />
+          {tr(language, "Beranda", "Home")}
+        </Link>
+
         <Link href="/#aktivitas">
+          <BookOpen size={17} aria-hidden="true" />
           {tr(language, "Aktivitas", "Activities")}
         </Link>
 
+        <Link href="/#galeri">
+          <Image size={17} aria-hidden="true" />
+          {tr(language, "Galeri", "Gallery")}
+        </Link>
+
         <Link href="/#tentang">
+          <UserRound size={17} aria-hidden="true" />
           {tr(language, "Tentang", "About")}
         </Link>
       </nav>
@@ -83,7 +95,7 @@ export function Footer({ language = "id" }: ChromeProps) {
     {
       year: "numeric",
       timeZone: "Asia/Jakarta",
-    }
+    },
   ).format(new Date());
 
   return (

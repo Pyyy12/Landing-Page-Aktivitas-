@@ -952,3 +952,75 @@ html:has(.action-progress[open]) {
 @media (max-width: 480px) {
   .photo-recap { --recap-width: min(234px, 67vw); }
 }
+
+/* Transisi kategori dan geser arsip desktop */
+.filters button {
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    scale 140ms ease;
+}
+
+.activity-grid.filter-enter {
+  animation: archive-enter 340ms cubic-bezier(.2, .65, .3, 1) both;
+}
+
+@keyframes archive-enter {
+  from { opacity: .4; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.archive-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.archive-controls { display: none; }
+
+@media (min-width: 960px) {
+  .archive-carousel {
+    position: relative;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 44px) / 3);
+    gap: 22px;
+    overflow-x: auto;
+    padding: 4px 0 10px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+
+  .archive-carousel .activity-card {
+    scroll-snap-align: start;
+  }
+
+  .archive-controls {
+    display: flex;
+    gap: 5px;
+  }
+
+  .archive-controls button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--white);
+    color: var(--ink);
+  }
+
+  .archive-controls button:hover {
+    border-color: var(--accent);
+    color: var(--accent-dark);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activity-grid.filter-enter { animation: none; }
+  .filters button { transition: none; }
+  .archive-controls .archive-autoplay { display: none; }
+}

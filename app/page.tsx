@@ -18,9 +18,10 @@ export default async function Home() {
   ]);
 
   const { demo, failed } = result;
-  const activities = demo && language === "en"
-    ? result.activities.map(englishDemo)
-    : result.activities;
+  const activities =
+    demo && language === "en"
+      ? result.activities.map(englishDemo)
+      : result.activities;
 
   const featured = activities.find((activity) => activity.photos.length > 0);
   const photo = featured?.photos[0];
@@ -47,7 +48,7 @@ export default async function Home() {
             <p className={styles.name}>Zulfan Lutfiansyah</p>
 
             <h1 id="home-heading">
-              {tr(language, "Catatan kerja", "Work notes")}
+              {tr(language, "Catatan kerja", "Work notes")}{" "}
               <em>{tr(language, "& keseharian.", "& everyday life.")}</em>
             </h1>
 
@@ -91,12 +92,14 @@ export default async function Home() {
                         ? tr(language, "Contoh aktivitas", "Sample activity")
                         : categoryLabel(featured.category, language)}
                     </span>
+
                     <time dateTime={featured.activity_date}>
                       {localizedDate(featured.activity_date, language)}
                     </time>
                   </p>
 
                   <h2>{featured.title}</h2>
+
                   <span className={styles.detailLabel}>
                     {tr(language, "Baca catatan", "Read notes")}
                   </span>
@@ -110,11 +113,31 @@ export default async function Home() {
           )}
         </section>
 
-        {recapPhotos.length > 0 && (
-          <div id="galeri" className={styles.gallery}>
+        <div id="galeri" className={styles.gallery}>
+          {recapPhotos.length > 0 ? (
             <PhotoRecap photos={recapPhotos} language={language} />
-          </div>
-        )}
+          ) : (
+            <section className="empty-state" aria-labelledby="gallery-title">
+              <h2 id="gallery-title">
+                {tr(language, "Galeri foto", "Photo gallery")}
+              </h2>
+
+              <p>
+                {failed
+                  ? tr(
+                      language,
+                      "Galeri sedang tidak dapat dimuat.",
+                      "The gallery is unavailable.",
+                    )
+                  : tr(
+                      language,
+                      "Belum ada foto yang dipublikasikan.",
+                      "No photos have been published yet.",
+                    )}
+              </p>
+            </section>
+          )}
+        </div>
 
         <section
           id="aktivitas"
@@ -125,6 +148,7 @@ export default async function Home() {
             <h2 id="activity-heading">
               {tr(language, "Arsip aktivitas", "Activity archive")}
             </h2>
+
             <p>
               {tr(
                 language,
@@ -147,8 +171,14 @@ export default async function Home() {
           )}
         </section>
 
-        <section id="tentang" className={styles.about} aria-labelledby="about-heading">
-          <h2 id="about-heading">{tr(language, "Tentang saya", "About me")}</h2>
+        <section
+          id="tentang"
+          className={styles.about}
+          aria-labelledby="about-heading"
+        >
+          <h2 id="about-heading">
+            {tr(language, "Tentang saya", "About me")}
+          </h2>
 
           <div>
             <p>
