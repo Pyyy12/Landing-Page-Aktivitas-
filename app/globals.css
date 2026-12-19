@@ -898,3 +898,57 @@ html:has(.action-progress[open]) {
     animation: none;
   }
 }
+
+/* Galeri publik */
+.recap-tile {
+  padding: 0;
+  color: var(--ink);
+  text-align: left;
+  overflow: hidden;
+}
+
+.recap-tile .media-frame {
+  display: block;
+  padding: 5px;
+}
+
+.recap-tile img { object-fit: contain; }
+.recap-tile:hover img { transform: none; }
+.recap-tile:focus-visible { outline-offset: -3px; }
+
+.recap-window.is-looping:has(:focus-visible) {
+  overflow-x: auto;
+  mask-image: none;
+  padding-inline: 14px;
+}
+
+.recap-window.is-looping:has(:focus-visible) .recap-marquee {
+  animation: none;
+}
+
+.recap-window:has(:focus-visible) .recap-tile[aria-hidden="true"] {
+  display: none;
+}
+
+@media (max-width: 760px), (prefers-reduced-motion: reduce) {
+  .recap-window.is-looping {
+    overflow-x: auto;
+    mask-image: none;
+    padding-inline: 14px;
+    scroll-snap-type: x proximity;
+  }
+
+  .is-looping .recap-marquee { animation: none; }
+  .recap-tile[aria-hidden="true"] { display: none; }
+
+  .recap-tile {
+    scroll-snap-align: start;
+    scroll-margin-inline: 14px;
+  }
+
+  .recap-controls button { width: 44px; height: 44px; }
+}
+
+@media (max-width: 480px) {
+  .photo-recap { --recap-width: min(234px, 67vw); }
+}

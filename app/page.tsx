@@ -9,122 +9,127 @@ import { categoryLabel, localizedDate, tr } from "../lib/language";
 import { photoUrl } from "../lib/model";
 import { englishDemo } from "../lib/sample-en";
 import { getLanguage } from "./language-actions";
+import styles from "./home.module.css";
 
 export default async function Home() {
-  const [language, { activities: originalActivities, demo, failed }] =
-    await Promise.all([getLanguage(), loadPublicActivities()]);
+  const [language, result] = await Promise.all([
+    getLanguage(),
+    loadPublicActivities(),
+  ]);
 
-  const activities =
-    demo && language === "en"
-      ? originalActivities.map(englishDemo)
-      : originalActivities;
+  const { demo, failed } = result;
+  const activities = demo && language === "en"
+    ? result.activities.map(englishDemo)
+    : result.activities;
 
   const featured = activities.find((activity) => activity.photos.length > 0);
-  const featuredPhoto = featured?.photos[0];
+  const photo = featured?.photos[0];
 
   const recapPhotos = activities.flatMap((activity) =>
-    activity.photos.map((photo) => ({
-      id: `${activity.id}-${photo.id}`,
-      src: photoUrl(photo),
+    activity.photos.map((picture) => ({
+      id: `${activity.id}-${picture.id}`,
+      src: photoUrl(picture),
       title: activity.title,
-      caption: photo.caption,
-    }))
+      caption: picture.caption,
+    })),
   );
 
   return (
     <>
       <Header language={language} />
 
-      <main className="shell">
+      <main className={`shell ${styles.home}`}>
         <section
-          className={`hero${featuredPhoto ? "" : " hero-text-only"}`}
+          className={`${styles.hero} ${featured ? "" : styles.textOnly}`}
           aria-labelledby="home-heading"
         >
-          <div className="hero-copy">
-            <p className="overline">
-              <span aria-hidden="true" /> Zulfan Lutfiansyah
-            </p>
+          <div className={styles.intro}>
+            <p className={styles.name}>Zulfan Lutfiansyah</p>
 
             <h1 id="home-heading">
               {tr(language, "Catatan kerja", "Work notes")}
-              <br />
               <em>{tr(language, "& keseharian.", "& everyday life.")}</em>
             </h1>
 
-            <p className="hero-description">
+            <p className={styles.description}>
               {tr(
                 language,
-                "Saya mencatat keseharian sebagai full-stack developer, mulai dari diskusi tim dan pengerjaan aplikasi internal hingga hal baru yang saya pelajari.",
-                "I write about my day-to-day work as a full-stack developer, from team discussions and internal applications to what I learn along the way."
+                "Catatan saya sebagai full-stack developer, dari diskusi tim dan proyek internal sampai hal baru yang saya pelajari.",
+                "My notes as a full-stack developer, from team discussions and internal projects to what I learn along the way.",
               )}
             </p>
 
-            <a href="#aktivitas" className="primary-button hero-button">
-              {tr(language, "Jelajahi aktivitas", "Explore activities")}
-              <ArrowDown size={18} aria-hidden="true" />
-            </a>
+            <div className={styles.actions}>
+              <a href="#aktivitas" className={styles.primary}>
+                {tr(language, "Jelajahi aktivitas", "Explore activities")}
+                <ArrowDown size={17} aria-hidden="true" />
+              </a>
+
+              {recapPhotos.length > 0 && (
+                <a href="#galeri" className={styles.secondary}>
+                  {tr(language, "Lihat galeri", "View gallery")}
+                </a>
+              )}
+            </div>
           </div>
 
-          {featured && featuredPhoto && (
-            <article className="hero-figure">
-              <Link href={`/aktivitas/${featured.id}`} className="hero-link">
-                <div className="hero-image media-frame">
-                  <PhotoImage
-                    src={photoUrl(featuredPhoto)}
-                    alt={
-                      featuredPhoto.caption === featured.title
-                        ? ""
-                        : featuredPhoto.caption
-                    }
-                    eager
-                  />
-                </div>
+          {featured && photo && (
+            <Link href={`/aktivitas/${featured.id}`} className={styles.feature}>
+              <div className={styles.featureImage}>
+                <PhotoImage
+                  src={photoUrl(photo)}
+                  alt={photo.caption === featured.title ? "" : photo.caption}
+                  eager
+                />
+              </div>
 
-                <div className="feature-caption">
-                  <div>
-                    <div className="card-meta">
-                      <span>
-                        {demo
-                          ? tr(language, "Contoh aktivitas", "Sample activity")
-                          : categoryLabel(featured.category, language)}
-                      </span>
+              <div className={styles.featureBody}>
+                <div>
+                  <p className={styles.meta}>
+                    <span>
+                      {demo
+                        ? tr(language, "Contoh aktivitas", "Sample activity")
+                        : categoryLabel(featured.category, language)}
+                    </span>
+                    <time dateTime={featured.activity_date}>
+                      {localizedDate(featured.activity_date, language)}
+                    </time>
+                  </p>
 
-                      <time dateTime={featured.activity_date}>
-                        {localizedDate(featured.activity_date, language)}
-                      </time>
-                    </div>
-
-                    <h2>{featured.title}</h2>
-                  </div>
-
-                  <span className="feature-arrow" aria-hidden="true">
-                    <ArrowUpRight size={21} />
+                  <h2>{featured.title}</h2>
+                  <span className={styles.detailLabel}>
+                    {tr(language, "Baca catatan", "Read notes")}
                   </span>
                 </div>
-              </Link>
-            </article>
+
+                <span className={styles.arrow} aria-hidden="true">
+                  <ArrowUpRight size={21} />
+                </span>
+              </div>
+            </Link>
           )}
         </section>
 
         {recapPhotos.length > 0 && (
-          <PhotoRecap photos={recapPhotos} language={language} />
+          <div id="galeri" className={styles.gallery}>
+            <PhotoRecap photos={recapPhotos} language={language} />
+          </div>
         )}
 
         <section
           id="aktivitas"
-          className="activity-section"
+          className={styles.archive}
           aria-labelledby="activity-heading"
         >
           <div className="section-heading">
             <h2 id="activity-heading">
               {tr(language, "Arsip aktivitas", "Activity archive")}
             </h2>
-
             <p>
               {tr(
                 language,
-                "Foto dan catatan dari kegiatan kerja, sesi belajar, serta kegiatan komunitas dan himpunan.",
-                "Photos and notes from work, learning sessions, and community activities."
+                "Pilih kategori untuk menemukan catatan yang ingin kamu baca.",
+                "Choose a category to find the notes you want to read.",
               )}
             </p>
           </div>
@@ -134,39 +139,29 @@ export default async function Home() {
               {tr(
                 language,
                 "Aktivitas sedang tidak dapat dimuat. Coba muat ulang halaman.",
-                "Activities are unavailable. Try refreshing the page."
+                "Activities are unavailable. Try refreshing the page.",
               )}
             </p>
           ) : (
-            <ActivityGrid
-              activities={activities}
-              demo={demo}
-              language={language}
-            />
+            <ActivityGrid activities={activities} demo={demo} language={language} />
           )}
         </section>
 
-        <section id="tentang" className="about" aria-labelledby="about-heading">
-          <h2 id="about-heading">
-            {tr(language, "Tentang saya", "About me")}
-          </h2>
+        <section id="tentang" className={styles.about} aria-labelledby="about-heading">
+          <h2 id="about-heading">{tr(language, "Tentang saya", "About me")}</h2>
 
           <div>
             <p>
               {tr(
                 language,
-                "Saya bekerja sebagai full-stack developer di PT Gemala Kempa Daya. Sehari-hari saya mengembangkan aplikasi internal dengan Laravel dan Python serta bekerja dengan database PostgreSQL dan Oracle.",
-                "I work as a full-stack developer at PT Gemala Kempa Daya. I build internal applications with Laravel and Python and work with PostgreSQL and Oracle."
+                "Saya bekerja sebagai full-stack developer di PT Gemala Kempa Daya. Saya mengembangkan aplikasi internal dengan Laravel dan Python serta bekerja dengan PostgreSQL dan Oracle.",
+                "I am a full-stack developer at PT Gemala Kempa Daya. I build internal applications with Laravel and Python and work with PostgreSQL and Oracle.",
               )}
             </p>
 
-            <a
-              href="https://zulfanlutfi.cv/"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href="https://zulfanlutfi.cv/" target="_blank" rel="noreferrer">
               {tr(language, "Lihat portofolio saya", "View my portfolio")}
-              <ArrowUpRight size={18} aria-hidden="true" />
+              <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>
         </section>
