@@ -8,7 +8,7 @@ import { categoryLabel, localizedDate, tr } from "../../../lib/language";
 import { photoUrl } from "../../../lib/model";
 import { englishDemo } from "../../../lib/sample-en";
 import { getLanguage } from "../../language-actions";
-import styles from "../../journal.module.css";
+import styles from "./activity-detail.module.css";
 
 export default async function ActivityDetail({
   params,
@@ -16,78 +16,119 @@ export default async function ActivityDetail({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-
   const [language, { activities, demo, failed }] = await Promise.all([
     getLanguage(),
     loadPublicActivities(id),
   ]);
 
   const entry = activities[0];
-  const activity = entry && demo && language === "en" ? englishDemo(entry) : entry;
+  const activity =
+    entry && demo && language === "en" ? englishDemo(entry) : entry;
 
   if (!activity && !failed) notFound();
 
-  const paragraphs = activity?.description
-    .split(/\r?\n(?:[ \t]*\r?\n)+/)
-    .map((paragraph) => paragraph.trim())
-    .filter(Boolean) ?? [];
+  const paragraphs =
+    activity?.description
+      .split(/\r?\n(?:[ \t]*\r?\n)+/)
+      .map((paragraph) => paragraph.trim())
+      .filter(Boolean) ?? [];
+
+  const [cover, ...gallery] = activity?.photos ?? [];
+  const hasStory = paragraphs.length > 0;
 
   return (
     <>
       <Header language={language} />
 
-      <main className={`shell detail ${styles.detail}`}>
-        <Link href="/#aktivitas" className="back-link">
-          <ArrowLeft size={17} aria-hidden="true" />
-          {tr(language, "Kembali ke arsip", "Back to archive")}
-        </Link>
+      <main className={`shell ${styles.page}`}>
+        <nav
+          className={styles.archiveNav}
+          aria-label={tr(language, "Navigasi aktivitas", "Activity navigation")}
+        >
+          <Link
+            href="/#aktivitas"
+            className={styles.backLink}
+            aria-label={tr(language, "Kembali ke arsip aktivitas", "Back to the activity archive")}
+          >
+            <span className={styles.backIcon} aria-hidden="true">
+              <ArrowLeft size={17} />
+            </span>
+            <span className={styles.backLabel}>
+              {tr(language, "Arsip aktivitas", "Activity archive")}
+            </span>
+          </Link>
+        </nav>
 
         {activity ? (
-          <>
-            <header className="detail-heading">
-              <div className="card-meta">
-                <span>{categoryLabel(activity.category, language)}</span>
+          <article>
+            <div className={cover ? styles.feature : styles.textOnly}>
+              <header className={styles.heading}>
+                <div className={styles.meta}>
+                  <span className={styles.category}>
+                    {categoryLabel(activity.category, language)}
+                  </span>
+                  <time dateTime={activity.activity_date}>
+                    {localizedDate(activity.activity_date, language)}
+                  </time>
+                </div>
+                <h1>{activity.title}</h1>
+              </header>
 
-                <time dateTime={activity.activity_date}>
-                  {localizedDate(activity.activity_date, language)}
-                </time>
-              </div>
+              {cover && (
+                <figure
+                  id={`foto-${cover.id}`}
+                  className={`${styles.figure} ${styles.cover}`}
+                >
+                  <PhotoImage
+                    src={photoUrl(cover)}
+                    alt={cover.caption || activity.title}
+                    eager
+                  />
+                  {cover.caption && <figcaption>{cover.caption}</figcaption>}
+                </figure>
+              )}
 
-              <h1>{activity.title}</h1>
-            </header>
+              {hasStory && (
+                <section className={styles.story} aria-labelledby="story-heading">
+                  <h2 id="story-heading">
+                    {tr(language, "Catatan kegiatan", "Activity notes")}
+                  </h2>
+                  <div className={styles.prose}>
+                    {paragraphs.map((paragraph, index) => (
+                      <p key={index}>{paragraph}</p>
+                    ))}
+                  </div>
+                </section>
+              )}
+            </div>
 
-            {activity.photos.length > 0 && (
-              <div className="detail-photos">
-                {activity.photos.map((photo, index) => (
-                  <figure key={photo.id} id={`foto-${photo.id}`}>
-                    <div className="media-frame">
+            {gallery.length > 0 && (
+              <section className={styles.gallery} aria-labelledby="gallery-heading">
+                <h2 id="gallery-heading">
+                  {tr(language, "Foto lainnya", "More photos")}
+                </h2>
+
+                <div className={styles.galleryGrid}>
+                  {gallery.map((photo) => (
+                    <figure
+                      key={photo.id}
+                      id={`foto-${photo.id}`}
+                      className={styles.figure}
+                    >
                       <PhotoImage
                         src={photoUrl(photo)}
                         alt={photo.caption || activity.title}
-                        eager={index === 0}
+                        eager={false}
                       />
-                    </div>
-
-                    {photo.caption && <figcaption>{photo.caption}</figcaption>}
-                  </figure>
-                ))}
-              </div>
-            )}
-
-            {paragraphs.length > 0 && (
-              <section className="activity-story" aria-labelledby="story-heading">
-                <h2 id="story-heading">
-                  {tr(language, "Catatan kegiatan", "Activity notes")}
-                </h2>
-
-                {paragraphs.map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
+                      {photo.caption && <figcaption>{photo.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
               </section>
             )}
 
             {demo && (
-              <p className="sample-note">
+              <p className={styles.note}>
                 {tr(
                   language,
                   "Foto dan catatan ini adalah contoh untuk pratinjau.",
@@ -95,9 +136,9 @@ export default async function ActivityDetail({
                 )}
               </p>
             )}
-          </>
+          </article>
         ) : (
-          <p className="empty-state" role="status">
+          <p className={styles.error} role="status">
             {tr(
               language,
               "Aktivitas sedang tidak dapat dimuat. Coba muat ulang halaman.",
