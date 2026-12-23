@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Header, Footer } from "../../../components/site-chrome";
+import { MotionLink } from "../../../components/page-motion";
 import { PhotoImage } from "../../../components/photo-image";
 import { loadPublicActivities } from "../../../lib/activities";
 import { categoryLabel, localizedDate, tr } from "../../../lib/language";
@@ -45,10 +45,14 @@ export default async function ActivityDetail({
           className={styles.archiveNav}
           aria-label={tr(language, "Navigasi aktivitas", "Activity navigation")}
         >
-          <Link
+          <MotionLink
             href="/#aktivitas"
             className={styles.backLink}
-            aria-label={tr(language, "Kembali ke arsip aktivitas", "Back to the activity archive")}
+            aria-label={tr(
+              language,
+              "Kembali ke arsip aktivitas",
+              "Back to the activity archive",
+            )}
           >
             <span className={styles.backIcon} aria-hidden="true">
               <ArrowLeft size={17} />
@@ -56,7 +60,7 @@ export default async function ActivityDetail({
             <span className={styles.backLabel}>
               {tr(language, "Arsip aktivitas", "Activity archive")}
             </span>
-          </Link>
+          </MotionLink>
         </nav>
 
         {activity ? (

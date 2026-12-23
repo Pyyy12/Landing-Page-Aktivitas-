@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { ArrowUpRight, BookOpen, House, Images, UserRound } from "lucide-react";
 import { setLanguage } from "../app/language-actions";
 import { tr, type Language } from "../lib/language";
+import { MotionLink } from "./page-motion";
 import styles from "./site-chrome.module.css";
 
 type ChromeProps = {
@@ -10,16 +10,20 @@ type ChromeProps = {
 
 export function Brand({ language = "id" }: ChromeProps) {
   return (
-    <Link
+    <MotionLink
       href="/"
       className="brand"
-      aria-label={tr(language, "Jurnal Aktivitas, beranda", "Activity Journal, home")}
+      aria-label={tr(
+        language,
+        "Jurnal Aktivitas, beranda",
+        "Activity Journal, home",
+      )}
     >
       <span className="brand-mark" aria-hidden="true">
         Z
       </span>
       <span>{tr(language, "Jurnal Aktivitas", "Activity Journal")}</span>
-    </Link>
+    </MotionLink>
   );
 }
 
@@ -32,25 +36,25 @@ export function Header({ language = "id" }: ChromeProps) {
         className={styles.nav}
         aria-label={tr(language, "Navigasi utama", "Main navigation")}
       >
-        <Link href="/">
+        <MotionLink href="/">
           <House aria-hidden="true" />
           {tr(language, "Beranda", "Home")}
-        </Link>
+        </MotionLink>
 
-        <a href="/#aktivitas">
+        <MotionLink href="/#aktivitas">
           <BookOpen aria-hidden="true" />
           {tr(language, "Aktivitas", "Activities")}
-        </a>
+        </MotionLink>
 
-        <a href="/#galeri">
+        <MotionLink href="/#galeri">
           <Images aria-hidden="true" />
           {tr(language, "Galeri", "Gallery")}
-        </a>
+        </MotionLink>
 
-        <a href="/#tentang">
+        <MotionLink href="/#tentang">
           <UserRound aria-hidden="true" />
           {tr(language, "Tentang", "About")}
-        </a>
+        </MotionLink>
       </nav>
 
       <form

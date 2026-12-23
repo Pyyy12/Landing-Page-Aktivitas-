@@ -898,3 +898,31 @@ html:has(.action-progress[open]) {
     animation: none;
   }
 }
+/* Jarak saat membuka bagian dari tautan navigasi. */
+:is(#aktivitas, #galeri, #tentang) {
+  scroll-margin-block-start: clamp(16px, 2.5vw, 28px);
+}
+
+/* Tombol utama beranda dan filter arsip. */
+.hero :is(.primary-button, .secondary-button),
+.activity-section .filters button {
+  transition:
+    background-color 200ms ease-out,
+    border-color 200ms ease-out,
+    color 200ms ease-out,
+    transform 160ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.hero :is(.primary-button, .secondary-button):focus-visible,
+.activity-section .filters button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Gerakan tekan mengikuti preferensi aksesibilitas perangkat. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero :is(.primary-button, .secondary-button):not(:disabled):active,
+  .activity-section .filters button:not(:disabled):active {
+    transform: scale(0.97);
+  }
+}

@@ -1,4 +1,7 @@
 .header {
+  --chrome-ease: cubic-bezier(0.2, 0.65, 0.3, 1);
+  --chrome-focus: var(--accent, #9a402d);
+
   display: grid;
   grid-template-areas: "brand navigation language";
   grid-template-columns: minmax(0, 1fr) auto auto;
@@ -11,6 +14,10 @@
 .header > :global(.brand) {
   grid-area: brand;
   justify-self: start;
+  border-radius: 8px;
+  transition:
+    color 200ms var(--chrome-ease),
+    transform 160ms var(--chrome-ease);
 }
 
 .nav {
@@ -18,7 +25,7 @@
   display: flex;
   align-items: center;
   gap: 3px;
-  font-size: .89rem;
+  font-size: 0.89rem;
   font-weight: 650;
   white-space: nowrap;
 }
@@ -31,18 +38,17 @@
   min-height: 44px;
   padding-inline: 10px;
   border-radius: 8px;
-  transition: color 160ms ease, background-color 160ms ease;
+  transition:
+    color 200ms var(--chrome-ease),
+    background-color 200ms var(--chrome-ease),
+    transform 160ms var(--chrome-ease);
 }
 
 .nav svg {
   width: 17px;
   height: 17px;
   flex: none;
-}
-
-.nav a:hover {
-  background: #f1e8dd;
-  color: var(--accent, #9a402d);
+  transition: transform 200ms var(--chrome-ease);
 }
 
 .switcher {
@@ -68,35 +74,74 @@
   background: transparent;
   color: #62584d;
   font: inherit;
-  font-size: .74rem;
+  font-size: 0.74rem;
   font-weight: 750;
-  letter-spacing: .04em;
+  letter-spacing: 0.04em;
   cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease, transform 140ms ease;
-}
-
-.switcher button[aria-pressed="false"]:hover {
-  background: #e4d6c7;
-  color: #392c24;
+  transition:
+    background-color 200ms var(--chrome-ease),
+    color 200ms var(--chrome-ease),
+    box-shadow 200ms var(--chrome-ease),
+    transform 160ms var(--chrome-ease);
 }
 
 .switcher button[aria-pressed="true"] {
   background: var(--accent-dark, #762d1f);
   color: #fffdf8;
+  box-shadow: 0 2px 5px rgb(80 37 26 / 16%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .header > :global(.brand):hover {
+    color: var(--chrome-focus);
+  }
+
+  .nav a:hover {
+    background: #f1e8dd;
+    color: var(--chrome-focus);
+  }
+
+  .nav a:hover svg {
+    transform: translateY(-1px);
+  }
+
+  .switcher button[aria-pressed="false"]:hover {
+    background: #e4d6c7;
+    color: #392c24;
+  }
+}
+
+.header > :global(.brand):focus-visible,
+.nav a:focus-visible,
+.switcher button:focus-visible {
+  outline: 2px solid var(--chrome-focus);
+  outline-offset: 2px;
+}
+
+.nav a:focus-visible {
+  background: #f1e8dd;
+  color: var(--chrome-focus);
+}
+
+.header > :global(.brand):active,
+.nav a:active {
+  transform: scale(0.97);
+}
+
+.nav a:active {
+  background: #ebdfd1;
+  color: var(--accent-dark, #762d1f);
 }
 
 .switcher button:active {
-  transform: scale(.94);
-}
-
-.switcher button:focus-visible {
-  outline: 2px solid var(--accent, #9a402d);
-  outline-offset: 2px;
+  transform: scale(0.94);
 }
 
 @media (max-width: 760px) {
   .header {
-    grid-template-areas: "brand language" "navigation navigation";
+    grid-template-areas:
+      "brand language"
+      "navigation navigation";
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 9px 10px;
     min-height: auto;
@@ -108,10 +153,10 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 3px;
     padding: 3px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line, #ded5c7);
     border-radius: 12px;
-    background: var(--white);
-    font-size: clamp(.69rem, 2.8vw, .82rem);
+    background: var(--white, #fffdf8);
+    font-size: clamp(0.69rem, 2.8vw, 0.82rem);
   }
 
   .nav a {
@@ -123,16 +168,21 @@
 
   .header > :global(.brand) {
     gap: 8px;
-    font-size: .87rem;
+    font-size: 0.87rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .header > :global(.brand),
   .nav a,
+  .nav svg,
   .switcher button {
     transition: none;
   }
 
+  .header > :global(.brand):active,
+  .nav a:active,
+  .nav a:hover svg,
   .switcher button:active {
     transform: none;
   }
