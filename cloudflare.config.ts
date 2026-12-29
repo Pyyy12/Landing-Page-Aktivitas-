@@ -5,6 +5,11 @@ export default defineConfig({
     name: "jurnal-aktivitas",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-17",
+    observability: {
+      logs: {
+        enabled: true,
+      },
+    },
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
