@@ -157,6 +157,7 @@ export default async function Home() {
               <h2 id="gallery-heading">
                 {tr(language, "Galeri foto", "Photo gallery")}
               </h2>
+
               <p>
                 {tr(
                   language,
@@ -193,6 +194,12 @@ export default async function Home() {
           </div>
         </section>
       </main>
+
+      <div className="shell" style={{ paddingBlock: "1rem" }}>
+        <Link href="/privacy">
+          {tr(language, "Kebijakan Privasi", "Privacy Policy")}
+        </Link>
+      </div>
 
       <Footer language={language} />
     </>
