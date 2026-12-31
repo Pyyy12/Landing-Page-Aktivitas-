@@ -4,6 +4,7 @@ import "@fontsource-variable/manrope";
 import "@fontsource-variable/newsreader";
 import "@fontsource-variable/newsreader/wght-italic.css";
 import { PageMotion } from "../components/page-motion";
+import { SiteIntro } from "../components/site-intro";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -21,6 +22,7 @@ export default function RootLayout({
   return (
     <html lang="id" data-scroll-behavior="smooth">
       <body>
+        <SiteIntro />
         <PageMotion>{children}</PageMotion>
       </body>
     </html>
