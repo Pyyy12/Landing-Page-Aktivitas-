@@ -16,6 +16,7 @@ import {
 const PageMotionContext = createContext<((href: string) => boolean) | null>(
   null,
 );
+
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 
 type PendingNavigation = {
@@ -27,22 +28,32 @@ type PendingNavigation = {
 export function PageMotion({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
+  const previousPathname = useRef(pathname);
   const pending = useRef<PendingNavigation | null>(null);
 
   useLayoutEffect(() => {
-    const current = pending.current;
-    if (!current || current.from === pathname) return;
+    if (previousPathname.current === pathname) return;
+    previousPathname.current = pathname;
 
-    window.clearTimeout(current.recovery);
-    current.exit.cancel();
-    pending.current = null;
+    const current = pending.current;
+
+    if (current && current.from !== pathname) {
+      window.clearTimeout(current.recovery);
+      current.exit.cancel();
+      pending.current = null;
+    }
 
     if (window.matchMedia(reducedMotionQuery).matches) return;
 
-    document.querySelector("main")?.animate?.(
-      [{ opacity: 0.8 }, { opacity: 1 }],
-      { duration: 230, easing: "cubic-bezier(.2,.65,.3,1)" },
+    const entry = document.querySelector("main")?.animate?.(
+      [{ opacity: 0.76 }, { opacity: 1 }],
+      {
+        duration: 260,
+        easing: "cubic-bezier(.2,.65,.3,1)",
+      },
     );
+
+    return () => entry?.cancel();
   }, [pathname]);
 
   useEffect(() => {
@@ -59,6 +70,7 @@ export function PageMotion({ children }: { children: ReactNode }) {
   function navigate(href: string) {
     const current = new URL(window.location.href);
     const destination = new URL(href, current);
+
     if (destination.origin !== current.origin) return false;
 
     const reducedMotion = window.matchMedia(reducedMotionQuery).matches;
@@ -69,7 +81,9 @@ export function PageMotion({ children }: { children: ReactNode }) {
 
     if (samePage) {
       const section = destination.hash
-        ? document.getElementById(decodeURIComponent(destination.hash.slice(1)))
+        ? document.getElementById(
+            decodeURIComponent(destination.hash.slice(1)),
+          )
         : null;
 
       if (destination.hash && !section) return false;
@@ -95,7 +109,12 @@ export function PageMotion({ children }: { children: ReactNode }) {
     }
 
     const main = document.querySelector("main");
-    if (reducedMotion || !main?.animate || destination.pathname === current.pathname) {
+
+    if (
+      reducedMotion ||
+      !main?.animate ||
+      destination.pathname === current.pathname
+    ) {
       return false;
     }
 
@@ -103,7 +122,11 @@ export function PageMotion({ children }: { children: ReactNode }) {
 
     const exit = main.animate(
       [{ opacity: 1 }, { opacity: 0.84 }],
-      { duration: 130, easing: "ease-out", fill: "forwards" },
+      {
+        duration: 130,
+        easing: "ease-out",
+        fill: "forwards",
+      },
     );
 
     const navigation: PendingNavigation = {
@@ -111,6 +134,7 @@ export function PageMotion({ children }: { children: ReactNode }) {
       exit,
       recovery: window.setTimeout(() => {
         if (pending.current !== navigation) return;
+
         pending.current = null;
         exit.cancel();
       }, 2400),
